@@ -89,9 +89,11 @@ Confident, warm, precise, slightly dry — "like a doctor who trains." Lead with
 - Don't add the word "worker" to site copy without asking — it was deliberately removed earlier, even though the new guidelines use it for the enterprise vertical.
 - Don't promote enterprise workwear in consumer-facing sections (never cross-sell).
 - Approved wording (Zahra, Nov 2026): "A wearable solution that works without power or refrigeration." Never say "the only" wearable solution — that comparison is not verified.
-- Wash durability: "Up to 180 wash cycles tested" (machine wash + tumble dry; lifespan varies with care). Don't say infinite/unlimited washes.
+- Wash durability: "Up to 180 wash cycles tested" ("Machine wash. Lifespan varies with care."). Don't mention tumble drying. Don't say infinite/unlimited washes.
 - Use "Up to" with the 10°C and 8-hour claims. Don't say "clinically measured."
-- Never show customer or partner logos or names on the site.
+- Never show customer or partner logos on the site, and don't name customers or partners without Zahra's approval. Approved (Dec 2026): the Diverge article card may say "Diverge, a Hensel Phelps company".
+- Patents: Eztia has three granted patents and none pending (Zahra, Dec 2026). Approved wording: "Protected by three granted patents", "Proprietary hydrogel".
+- Keep "replenishes" for how sweat or water restores the gel; the headline stays "Recharges with water".
 - Pilots: we run short 2–4 week pilots.
 - The Japanese user guide PDF is not a source of truth for claims; the Brand Guidelines are.
 
