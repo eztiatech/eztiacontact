@@ -341,6 +341,32 @@ nav.scrolled .nav-logo{font-size:36px}
   .quote{margin:-60px 0 0 24px}
 }
 
+/* ══ IP BADGES ══ */
+.ip-badges{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.ip-badges li{
+  font-family:'Barlow',sans-serif;font-size:13px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--arctic);border:1px solid rgba(184,212,232,.45);padding:8px 14px;display:flex;align-items:center;gap:8px;
+}
+.ip-badges li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--cool-light)}
+
+/* ══ IN THE FIELD ══ */
+.field{padding:0 0 var(--section)}
+.field-card{
+  display:flex;justify-content:space-between;align-items:flex-end;gap:40px;
+  background:#fff;border:1px solid rgba(27,45,62,.12);padding:36px 40px;position:relative;
+  text-decoration:none;color:inherit;transition:border-color .2s,box-shadow .2s;
+}
+.field-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,#B34A25,#9B6BB5,#2A6FA3)}
+.field-card:hover{border-color:rgba(27,45,62,.3);box-shadow:0 8px 24px rgba(27,45,62,.08)}
+.field-card .h-sub{margin-bottom:10px}
+.field-text{font-size:17px;line-height:1.6;color:rgba(27,45,62,.78);max-width:640px}
+.field-link{font-size:15px;font-weight:500;color:var(--navy);border-bottom:1px solid rgba(27,45,62,.3);padding-bottom:2px;white-space:nowrap}
+.field-card:hover .field-link{border-color:var(--navy)}
+@media(max-width:760px){
+  .field-card{flex-direction:column;align-items:flex-start;gap:20px;padding:28px 24px}
+  .field-link{white-space:normal}
+}
+
 /* ══ PILOT CTA ══ */
 .pilot{background:var(--teal);padding:64px 0;position:relative;overflow:hidden}
 .pilot::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--grad)}
@@ -507,7 +533,7 @@ footer{background:var(--navy);padding:64px 0 32px;color:var(--arctic)}
         <p class="eyebrow">The evidence</p>
         <h2 class="h-main">Proven by science.</h2>
       </div>
-      <p class="proof-note">Developed by a physician and materials scientist. Designed to support comfort and worker safety.</p>
+      <p class="proof-note">Developed by a physician and materials scientist. Protected by three granted patents. Designed to support comfort and worker safety.</p>
     </div>
     <div class="proof-grid">
       <div class="stat-card reveal">
@@ -523,7 +549,7 @@ footer{background:var(--navy);padding:64px 0 32px;color:var(--arctic)}
       <div class="stat-card reveal">
         <div class="stat-num"><span class="upto">Up to</span>180</div>
         <div class="stat-label">Wash cycles tested</div>
-        <div class="stat-detail">Machine wash + tumble dry. Lifespan varies with care.</div>
+        <div class="stat-detail">Machine wash. Lifespan varies with care.</div>
       </div>
       <div class="stat-card reveal">
         <div class="stat-num">H₂O</div>
@@ -600,6 +626,10 @@ footer{background:var(--navy);padding:64px 0 32px;color:var(--arctic)}
         <p class="eyebrow">How it works</p>
         <h2 class="h-main">The science of staying cool.</h2>
         <p class="lead">Evaporative cooling is not new. The material we've developed to harness it is. Eztia is a cooling gel that draws heat away from your skin and is printed onto fabric, so the clothing stays dry to the touch.</p>
+        <ul class="ip-badges">
+          <li>Proprietary hydrogel</li>
+          <li>3 granted patents</li>
+        </ul>
       </div>
       <div class="how-img reveal">
         <img src="tech-gel.jpg" alt="Close-up of Eztia cooling gel dots on fabric with water running across" loading="lazy">
@@ -673,6 +703,20 @@ footer{background:var(--navy);padding:64px 0 32px;color:var(--arctic)}
         <span>— Dr. Tiffany Yeh</span>
       </div>
     </figure>
+  </div>
+</section>
+
+<!-- ══ IN THE FIELD ══ -->
+<section class="field" id="field">
+  <div class="wrap">
+    <a class="field-card reveal" href="https://diverge.vc/news/testing-cooling-technology-for-construction/" target="_blank" rel="noopener">
+      <div>
+        <p class="eyebrow">In the field</p>
+        <h2 class="h-sub">Testing cooling technology for construction</h2>
+        <p class="field-text">Diverge, a Hensel Phelps company, is evaluating Eztia with safety directors on project teams across the US: cooling duration, comfort over long shifts, durability and fit with PPE.</p>
+      </div>
+      <span class="field-link">Read the article on diverge.vc →</span>
+    </a>
   </div>
 </section>
 
