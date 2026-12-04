@@ -748,7 +748,7 @@ footer{background:var(--navy);padding:64px 0 32px;color:var(--arctic)}
         <button class="toggle-btn on" onclick="setContactType('individual',this)">Individual</button>
         <button class="toggle-btn" onclick="setContactType('business',this)">Business</button>
       </div>
-      <form id="contact-form" onsubmit="handleSubmit(event)">
+      <form id="contact-form" onsubmit="handleSubmit(event)" data-hs-do-not-collect="true">
         <input type="hidden" id="contact-type" name="contact_type" value="individual">
         <div class="form-field" id="company-field" style="display:none">
           <label>Company</label>
@@ -806,7 +806,7 @@ footer{background:var(--navy);padding:64px 0 32px;color:var(--arctic)}
       <div class="footer-col">
         <h4>Stay in the loop</h4>
         <p>Occasional updates on Eztia Cooling Technology. No spam.</p>
-        <form class="signup" id="signup-form" onsubmit="handleSignup(event)">
+        <form class="signup" id="signup-form" onsubmit="handleSignup(event)" data-hs-do-not-collect="true">
           <input type="email" name="email" placeholder="Your email" aria-label="Email address" required>
           <button type="submit">Sign up →</button>
         </form>
@@ -903,6 +903,36 @@ function setContactType(t, btn){
 
 /* Contact form */
 const SHEET_URL = 'https://script.google.com/macros/s/AKfycbwm_24fbliBdvAPHV0CAcQ_c88r6spv0ns8JZ9cxyJvvDpFCvHcCSYhP1NT2xCo5yeZvA/exec';
+/* HubSpot forms (portal 247072361). Google Sheet stays as a backup copy during the switch-over. */
+const HS_PORTAL = '247072361';
+const HS_FORMS = {
+  contact:    '3597afbf-9532-4608-a0b8-440f82f1605b',  // "Website contact"
+  newsletter: 'a3fa55ee-1509-4975-bc64-6b638f3a1055'   // "Website newsletter"
+};
+function hsCookie(){
+  const m = document.cookie.match(/(?:^|; )hubspotutk=([^;]+)/);
+  return m ? m[1] : undefined;
+}
+function sendToHubSpot(formKey, fields){
+  const context = { pageUri: location.href, pageName: document.title };
+  const hutk = hsCookie(); if (hutk) context.hutk = hutk;
+  return fetch('https://api.hsforms.com/submissions/v3/integration/submit/' + HS_PORTAL + '/' + HS_FORMS[formKey], {
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({
+      fields: Object.keys(fields).filter(k => fields[k]).map(k => ({ name:k, value:fields[k] })),
+      context
+    })
+  }).then(r => { if (!r.ok) throw new Error('HubSpot ' + r.status); return r; });
+}
+function sendToSheet(payload){
+  return fetch(SHEET_URL,{
+    method:'POST', mode:'no-cors',
+    headers:{'Content-Type':'text/plain'},
+    body:JSON.stringify(payload)
+  });
+}
+
 function handleSubmit(e){
   e.preventDefault();
   const form = e.target;
@@ -916,17 +946,23 @@ function handleSubmit(e){
     email:        form.email.value,
     message:      form.message.value
   };
-  fetch(SHEET_URL,{
-    method:'POST', mode:'no-cors',
-    headers:{'Content-Type':'text/plain'},
-    body:JSON.stringify(payload)
-  })
-    .then(()=>{
+  const typeLabel = payload.contact_type === 'business' ? 'Business' : 'Individual';
+  const hubspot = sendToHubSpot('contact', {
+    firstname: payload.first_name,
+    lastname:  payload.last_name,
+    email:     payload.email,
+    company:   payload.contact_type === 'business' ? payload.company : '',
+    message:   'Type: ' + typeLabel + (payload.message ? '\n\n' + payload.message : '')
+  });
+  Promise.allSettled([hubspot, sendToSheet(payload)]).then(([hs, sheet]) => {
+    if (hs.status === 'fulfilled' || sheet.status === 'fulfilled') {
       btn.textContent='Message sent ✓'; btn.style.background='#1E4D5C';
       form.reset();
       setContactType('individual', document.querySelector('.toggle-btn'));
-    })
-    .catch(()=>{ btn.textContent='Something went wrong — try again'; btn.disabled=false; });
+    } else {
+      btn.textContent='Something went wrong — try again'; btn.disabled=false;
+    }
+  });
 }
 
 /* Scroll reveal */
@@ -947,18 +983,22 @@ document.querySelectorAll('[data-pilot]').forEach(a=>{
   });
 });
 
-/* Footer email signup (same Google Sheet, contact_type = newsletter) */
+/* Footer email signup: HubSpot "Website newsletter" form, plus a backup row in the Google Sheet */
 function handleSignup(e){
   e.preventDefault();
   const f=e.target, out=document.getElementById('signup-msg'), btn=f.querySelector('button');
   btn.disabled=true; out.textContent='Signing you up…';
-  fetch(SHEET_URL,{
-    method:'POST', mode:'no-cors',
-    headers:{'Content-Type':'text/plain'},
-    body:JSON.stringify({contact_type:'newsletter',company:'',first_name:'',last_name:'',email:f.email.value,message:'Newsletter signup'})
-  })
-    .then(()=>{ out.textContent='Thanks, you\'re on the list.'; f.reset(); btn.disabled=false; })
-    .catch(()=>{ out.textContent='Something went wrong. Try again.'; btn.disabled=false; });
+  const email=f.email.value;
+  Promise.allSettled([
+    sendToHubSpot('newsletter', { email }),
+    sendToSheet({contact_type:'newsletter',company:'',first_name:'',last_name:'',email,message:'Newsletter signup'})
+  ]).then(([hs, sheet]) => {
+    if (hs.status === 'fulfilled' || sheet.status === 'fulfilled') {
+      out.textContent='Thanks, you\'re on the list.'; f.reset(); btn.disabled=false;
+    } else {
+      out.textContent='Something went wrong. Try again.'; btn.disabled=false;
+    }
+  });
 }
 </script>
 <!-- Start of HubSpot Embed Code -->
