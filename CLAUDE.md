@@ -19,7 +19,7 @@ There are two branches. `preview` is the test site, shown at Vercel's automatic 
 ## Technical rules
 
 - This is a **plain HTML/CSS site**, not Next.js. Ignore any Next.js guidance you find (e.g. an old `AGENTS.md`). Never add Next.js or framework files (`package.json`, `next.config.ts`, `app/`, `node_modules/`, etc.). They make Vercel misdetect the project and produce empty builds.
-- The contact form submits to Google Sheets via Apps Script. Do not change the form's action, field names, or script unless explicitly asked.
+- Forms: the contact form posts to HubSpot form "Website contact" (3597afbf-9532-4608-a0b8-440f82f1605b) and the footer signup posts to "Website newsletter" (a3fa55ee-1509-4975-bc64-6b638f3a1055), portal 247072361, via the HubSpot Forms API. Both also send a backup copy to the Google Sheet (Apps Script) until Zahra says to switch the Sheet off. Do not change form IDs, field names, or the HubSpot tracking code (before </body>) unless explicitly asked.
 - This repo is **public**. Never commit the brand guidelines PDF, internal documents, pricing plans, partner or customer names, or anything marked confidential.
 - Check the page at mobile width (~375px) as well as desktop before sending the preview link.
 
