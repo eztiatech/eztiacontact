@@ -4,6 +4,7 @@
     { "source": "/go/jp-guide", "destination": "https://www.eztiamaterials.com/eztia-user-guide-jp-nov-2026.pdf", "statusCode": 302 },
     { "source": "/go/jp-video", "destination": "https://www.youtube.com/watch?v=r5uhAq_jcHw", "statusCode": 302 },
     { "source": "/go/linkedin", "destination": "https://www.linkedin.com/company/eztiamaterials", "statusCode": 302 },
-    { "source": "/go/contact", "destination": "https://www.eztiamaterials.com/?utm_source=qr&utm_medium=print#contact", "statusCode": 302 }
+    { "source": "/go/contact", "destination": "https://www.eztiamaterials.com/?utm_source=qr&utm_medium=print#contact", "statusCode": 302 },
+    { "source": "/go/recharge", "destination": "https://youtu.be/UvjIGJjYpVc", "statusCode": 302 }
   ]
 }
