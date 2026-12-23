@@ -795,6 +795,28 @@ footer{background:var(--navy);padding:64px 0 32px;color:var(--arctic)}
             <option value="" disabled selected>Select your country</option>
           </select>
         </div>
+        <div id="lead-fields" style="display:none">
+          <div class="form-field">
+            <label for="role-select">Your role</label>
+            <select id="role-select" name="your_role">
+              <option value="" disabled selected>Select your role</option>
+              <option value="Safety / EHS">Safety / EHS</option>
+              <option value="Operations">Operations</option>
+              <option value="Procurement">Procurement</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="workers-select">Number of workers exposed to heat</label>
+            <select id="workers-select" name="workers_exposed">
+              <option value="" disabled selected>Select a range</option>
+              <option value="Under 50">Under 50</option>
+              <option value="50–200">50–200</option>
+              <option value="200–1,000">200–1,000</option>
+              <option value="1,000+">1,000+</option>
+            </select>
+          </div>
+        </div>
         <div class="two-col">
           <div class="form-field">
             <label>First name</label>
@@ -943,6 +965,10 @@ function setContactType(t, btn){
   document.getElementById('company-field').style.display = t==='business'?'block':'none';
   document.getElementById('country-field').style.display = t==='business'?'block':'none';
   document.getElementById('country-select').required = (t==='business');
+  /* Role and workers: Business only, required (HubSpot properties your_role, number_of_workers_exposed_to_heat) */
+  document.getElementById('lead-fields').style.display = t==='business'?'block':'none';
+  document.getElementById('role-select').required = (t==='business');
+  document.getElementById('workers-select').required = (t==='business');
   document.querySelector('#contact-form textarea[name=message]').placeholder = t==='business' ? 'Tell us about your team or project' : 'How can we help?';
 }
 
@@ -1009,7 +1035,9 @@ function handleSubmit(e){
     email:        form.email.value,
     message:      form.message.value,
     country:      form.contact_type.value === 'business' ? form.country.value : '',
-    form_cta:     form.form_cta.value || 'direct'
+    form_cta:     form.form_cta.value || 'direct',
+    your_role:    form.contact_type.value === 'business' ? form.your_role.value : '',
+    workers_exposed: form.contact_type.value === 'business' ? form.workers_exposed.value : ''
   };
   const typeLabel = payload.contact_type === 'business' ? 'Business' : 'Individual';
   const hubspot = sendToHubSpot('contact', {
@@ -1020,6 +1048,8 @@ function handleSubmit(e){
     country:   payload.country,
     inquiry_type: typeLabel,
     form_cta:  payload.form_cta,
+    your_role: payload.your_role,
+    number_of_workers_exposed_to_heat: payload.workers_exposed,
     message:   'Type: ' + typeLabel + (payload.message ? '\n\n' + payload.message : '')
   });
   Promise.allSettled([hubspot, sendToSheet(payload)]).then(([hs, sheet]) => {
