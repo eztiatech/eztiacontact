@@ -413,7 +413,15 @@ input[type=text],input[type=email],textarea{
   color:var(--navy);padding:9px 0;outline:none;
   transition:border-color .2s;border-radius:0;-webkit-appearance:none;
 }
-input:focus,textarea:focus{border-color:var(--ocean)}
+select{
+  width:100%;font-family:'Barlow',sans-serif;font-size:18px;font-weight:400;
+  background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%231B2D3E' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 4px center;
+  border:none;border-bottom:1px solid rgba(27,45,62,.25);color:var(--navy);padding:9px 24px 9px 0;outline:none;
+  transition:border-color .2s;border-radius:0;-webkit-appearance:none;appearance:none;cursor:pointer;
+}
+select:invalid{color:rgba(27,45,62,.45)}
+select option{color:var(--navy)}
+input:focus,textarea:focus,select:focus{border-color:var(--ocean)}
 textarea{resize:none;height:96px}
 .two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .btn-submit{
@@ -490,7 +498,7 @@ footer{background:var(--navy);padding:64px 0 32px;color:var(--arctic)}
     <li><a href="#enterprise">Enterprise</a></li>
     <li><a href="#technology">Technology</a></li>
     <li><a href="#story">Our Story</a></li>
-    <li><a href="#contact" class="nav-cta">Contact Us</a></li>
+    <li><a href="#contact" class="nav-cta" data-cta="contact_us">Contact Us</a></li>
   </ul>
 </nav>
 
@@ -507,7 +515,7 @@ footer{background:var(--navy);padding:64px 0 32px;color:var(--arctic)}
     <p class="hero-h2 hero-anim d3">Protect your workforce. Reduce your heat risk.</p>
     <p class="hero-sub hero-anim d4">Cooling built into the workwear itself. It runs on sweat or water, with no power or refrigeration.</p>
     <div class="hero-actions hero-anim d5">
-      <a href="#contact" class="btn btn-cta" data-pilot>Request a pilot →</a>
+      <a href="#contact" class="btn btn-cta" data-pilot data-cta="hero_request_pilot">Request a pilot →</a>
       <a href="#technology" class="btn btn-outline">How it works →</a>
     </div>
   </div>
@@ -579,7 +587,7 @@ footer{background:var(--navy);padding:64px 0 32px;color:var(--arctic)}
       <p class="eyebrow">For your workforce</p>
       <h2 class="h-main">Built for the field.</h2>
       <p class="lead">Heat illness is preventable. Eztia's cooling technology is built into workwear and replenished by sweat or water, drawing heat away from the body. It helps keep workers cooler and more comfortable through physically demanding shifts in the heat.</p>
-      <a href="#contact" class="btn btn-cta" data-pilot>Request a pilot →</a>
+      <a href="#contact" class="btn btn-cta" data-pilot data-cta="workforce_request_pilot">Request a pilot →</a>
     </div>
     <div class="benefits reveal">
       <div class="benefit">
@@ -611,7 +619,7 @@ footer{background:var(--navy);padding:64px 0 32px;color:var(--arctic)}
   <div class="wrap">
     <div class="products-head reveal">
       <h2 class="h-sub">Cooling, built into the gear.</h2>
-      <a href="#contact" class="text-link">Request information →</a>
+      <a href="#contact" class="text-link" data-cta="product_request_info">Request information →</a>
     </div>
     <div class="product-grid">
       <div class="product reveal">
@@ -755,7 +763,7 @@ footer{background:var(--navy);padding:64px 0 32px;color:var(--arctic)}
       <p class="pilot-note">Getting your crew started is simple. <a class="text-link" href="https://youtu.be/V3sn43P23uo" target="_blank" rel="noopener">Watch the how-to video →</a></p>
     </div>
     <div class="pilot-actions">
-      <a href="#contact" class="btn btn-light" data-pilot>Request a pilot →</a>
+      <a href="#contact" class="btn btn-light" data-pilot data-cta="pilot_section_request_pilot">Request a pilot →</a>
       <small>2–4 weeks · On your site · With your crew</small>
     </div>
   </div>
@@ -776,9 +784,16 @@ footer{background:var(--navy);padding:64px 0 32px;color:var(--arctic)}
       </div>
       <form id="contact-form" onsubmit="handleSubmit(event)" data-hs-do-not-collect="true">
         <input type="hidden" id="contact-type" name="contact_type" value="individual">
+        <input type="hidden" id="form-cta" name="form_cta" value="direct">
         <div class="form-field" id="company-field" style="display:none">
           <label>Company</label>
           <input type="text" name="company" placeholder="Your company">
+        </div>
+        <div class="form-field" id="country-field" style="display:none">
+          <label for="country-select">Country</label>
+          <select id="country-select" name="country" autocomplete="country-name">
+            <option value="" disabled selected>Select your country</option>
+          </select>
         </div>
         <div class="two-col">
           <div class="form-field">
@@ -827,7 +842,7 @@ footer{background:var(--navy);padding:64px 0 32px;color:var(--arctic)}
         <h4>Company</h4>
         <ul>
           <li><a href="#story">Our Story</a></li>
-          <li><a href="#contact">Contact Us</a></li>
+          <li><a href="#contact" data-cta="contact_us">Contact Us</a></li>
           <li><a href="https://www.linkedin.com/company/eztiamaterials/" target="_blank" rel="noopener">LinkedIn</a></li>
         </ul>
       </div>
@@ -926,8 +941,28 @@ function setContactType(t, btn){
   btn.classList.add('on');
   document.getElementById('contact-type').value = t;
   document.getElementById('company-field').style.display = t==='business'?'block':'none';
+  document.getElementById('country-field').style.display = t==='business'?'block':'none';
+  document.getElementById('country-select').required = (t==='business');
   document.querySelector('#contact-form textarea[name=message]').placeholder = t==='business' ? 'Tell us about your team or project' : 'How can we help?';
 }
+
+/* Country list. Values must match the HubSpot "Country/Region" (country) property options exactly.
+   For a translated page, change only the visible text (COUNTRY_LABELS); always submit the English value. */
+const COUNTRIES = ["Afghanistan", "Åland Islands", "Albania", "Algeria", "American Samoa", "Andorra", "Angola", "Anguilla", "Antarctica", "Antigua and Barbuda", "Argentina", "Armenia", "Aruba", "Australia", "Austria", "Azerbaijan", "Bahamas", "Bahrain", "Bangladesh", "Barbados", "Belarus", "Belgium", "Belize", "Benin", "Bermuda", "Bhutan", "Bolivia", "Bosnia and Herzegovina", "Botswana", "Bouvet Island", "Brazil", "British Indian Ocean Territory", "British Virgin Islands", "Brunei", "Bulgaria", "Burkina Faso", "Burundi", "Cambodia", "Cameroon", "Canada", "Canary Islands", "Cape Verde", "Caribbean Netherlands", "Cayman Islands", "Central African Republic", "Chad", "Chile", "China", "Christmas Island", "Cocos (Keeling) Islands", "Colombia", "Comoros", "Congo", "Cook Islands", "Costa Rica", "Cote d'Ivoire", "Croatia", "Cuba", "Curaçao", "Cyprus", "Czech Republic", "Democratic Republic of the Congo", "Denmark", "Djibouti", "Dominica", "Dominican Republic", "East Timor", "Ecuador", "Egypt", "El Salvador", "Equatorial Guinea", "Eritrea", "Estonia", "Ethiopia", "Falkland Islands", "Faroe Islands", "Fiji", "Finland", "France", "French Guiana", "French Polynesia", "French Southern and Antarctic Lands", "Gabon", "Gambia", "Georgia", "Germany", "Ghana", "Gibraltar", "Greece", "Greenland", "Grenada", "Guadeloupe", "Guam", "Guatemala", "Guernsey", "Guinea", "Guinea-Bissau", "Guyana", "Haiti", "Heard Island and McDonald Islands", "Honduras", "Hong Kong", "Hungary", "Iceland", "India", "Indonesia", "Iran", "Iraq", "Ireland", "Isle of Man", "Israel", "Italy", "Jamaica", "Japan", "Jersey", "Jordan", "Kazakhstan", "Kenya", "Kiribati", "Kosovo", "Kuwait", "Kyrgyzstan", "Laos", "Latvia", "Lebanon", "Lesotho", "Liberia", "Libya", "Liechtenstein", "Lithuania", "Luxembourg", "Macau", "Madagascar", "Malawi", "Malaysia", "Maldives", "Mali", "Malta", "Marshall Islands", "Martinique", "Mauritania", "Mauritius", "Mayotte", "Mexico", "Micronesia", "Moldova", "Monaco", "Mongolia", "Montenegro", "Montserrat", "Morocco", "Mozambique", "Myanmar (Burma)", "Namibia", "Nauru", "Nepal", "Netherlands", "Netherlands Antilles", "New Caledonia", "New Zealand", "Nicaragua", "Niger", "Nigeria", "Niue", "Norfolk Island", "North Korea", "North Macedonia", "Northern Mariana Islands", "Norway", "Oman", "Pakistan", "Palau", "Palestine", "Panama", "Papua New Guinea", "Paraguay", "Peru", "Philippines", "Pitcairn Islands", "Poland", "Portugal", "Puerto Rico", "Qatar", "Réunion", "Romania", "Russia", "Rwanda", "Saint Barthélemy", "Saint Helena", "Saint Kitts and Nevis", "Saint Lucia", "Saint Martin", "Saint Pierre and Miquelon", "Saint Vincent and the Grenadines", "Samoa", "San Marino", "Sao Tome and Principe", "Saudi Arabia", "Senegal", "Serbia", "Seychelles", "Sierra Leone", "Singapore", "Sint Maarten", "Slovakia", "Slovenia", "Solomon Islands", "Somalia", "South Africa", "South Georgia and the South Sandwich Islands", "South Korea", "South Sudan", "Spain", "Sri Lanka", "Sudan", "Suriname", "Svalbard and Jan Mayen", "Swaziland", "Sweden", "Switzerland", "Syria", "Taiwan", "Tajikistan", "Tanzania", "Thailand", "Togo", "Tokelau", "Tonga", "Trinidad and Tobago", "Tunisia", "Türkiye", "Turkmenistan", "Turks and Caicos Islands", "Tuvalu", "U.S. Virgin Islands", "Uganda", "Ukraine", "United Arab Emirates", "United Kingdom", "United States", "United States Minor Outlying Islands", "Uruguay", "Uzbekistan", "Vanuatu", "Vatican City", "Venezuela", "Vietnam", "Wallis and Futuna", "Western Sahara", "Yemen", "Zambia", "Zimbabwe"];
+const COUNTRIES_TOP = ["United States","Japan","Singapore"];
+const COUNTRY_LABELS = {};
+(function(){
+  const sel = document.getElementById('country-select');
+  const add = (v, el) => { const o=document.createElement('option'); o.value=v; o.textContent=COUNTRY_LABELS[v]||v; (el||sel).appendChild(o); };
+  COUNTRIES_TOP.forEach(v => add(v));
+  const sep=document.createElement('option'); sep.disabled=true; sep.textContent='──────────'; sel.appendChild(sep);
+  COUNTRIES.forEach(v => add(v));
+})();
+
+/* Which button sent them to the form (HubSpot field form_cta). "direct" if none. */
+document.querySelectorAll('[data-cta]').forEach(a => a.addEventListener('click', () => {
+  document.getElementById('form-cta').value = a.dataset.cta;
+}));
 
 /* Contact form */
 const SHEET_URL = 'https://script.google.com/macros/s/AKfycbwm_24fbliBdvAPHV0CAcQ_c88r6spv0ns8JZ9cxyJvvDpFCvHcCSYhP1NT2xCo5yeZvA/exec';
@@ -972,7 +1007,9 @@ function handleSubmit(e){
     first_name:   form.first_name.value,
     last_name:    form.last_name.value,
     email:        form.email.value,
-    message:      form.message.value
+    message:      form.message.value,
+    country:      form.contact_type.value === 'business' ? form.country.value : '',
+    form_cta:     form.form_cta.value || 'direct'
   };
   const typeLabel = payload.contact_type === 'business' ? 'Business' : 'Individual';
   const hubspot = sendToHubSpot('contact', {
@@ -980,12 +1017,16 @@ function handleSubmit(e){
     lastname:  payload.last_name,
     email:     payload.email,
     company:   payload.contact_type === 'business' ? payload.company : '',
+    country:   payload.country,
+    inquiry_type: typeLabel,
+    form_cta:  payload.form_cta,
     message:   'Type: ' + typeLabel + (payload.message ? '\n\n' + payload.message : '')
   });
   Promise.allSettled([hubspot, sendToSheet(payload)]).then(([hs, sheet]) => {
     if (hs.status === 'fulfilled' || sheet.status === 'fulfilled') {
       btn.textContent='Message sent ✓'; btn.style.background='#1E4D5C';
       form.reset();
+      document.getElementById('form-cta').value = 'direct';
       setContactType('individual', document.querySelector('.toggle-btn'));
     } else {
       btn.textContent='Something went wrong — try again'; btn.disabled=false;
