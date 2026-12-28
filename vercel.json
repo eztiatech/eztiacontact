@@ -1,10 +1,11 @@
 {
   "redirects": [
     { "source": "/go/video", "destination": "https://youtu.be/V3sn43P23uo", "statusCode": 302 },
-    { "source": "/go/jp-guide", "destination": "https://www.eztiamaterials.com/eztia-user-guide-jp-nov-2026.pdf", "statusCode": 302 },
+    { "source": "/go/jp-guide", "destination": "/eztia-user-guide-jp-nov-2026.pdf", "statusCode": 302 },
     { "source": "/go/jp-video", "destination": "https://www.youtube.com/watch?v=r5uhAq_jcHw", "statusCode": 302 },
     { "source": "/go/linkedin", "destination": "https://www.linkedin.com/company/eztiamaterials", "statusCode": 302 },
-    { "source": "/go/contact", "destination": "https://www.eztiamaterials.com/?utm_source=qr&utm_medium=print&utm_campaign=collateral#contact", "statusCode": 302 },
-    { "source": "/go/recharge", "destination": "https://youtu.be/UvjIGJjYpVc", "statusCode": 302 }
+    { "source": "/go/contact", "destination": "/?utm_source=qr&utm_medium=print&utm_campaign=collateral#contact", "statusCode": 302 },
+    { "source": "/go/recharge", "destination": "https://youtu.be/UvjIGJjYpVc", "statusCode": 302 },
+    { "source": "/enterprise", "destination": "https://enterprise.eztiamaterials.com/", "statusCode": 302 }
   ]
 }
