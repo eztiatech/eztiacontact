@@ -1,6 +1,6 @@
 # Eztia website — instructions for Claude
 
-This repo (eztiatech/eztiacontact) is the live site for eztiamaterials.com, deployed by Vercel.
+This repo (eztiatech/eztiacontact) is the live enterprise site, deployed by Vercel. It is served at enterprise.eztiamaterials.com (the canonical address) and, until the Shopify consumer store launches (planned around March 2027), also at eztiamaterials.com / www.eztiamaterials.com.
 Read this file fully before making any change.
 
 ## How we work
@@ -15,6 +15,12 @@ There are two branches. `preview` is the test site, shown at Vercel's automatic 
 6. If Zahra asks to undo a preview change, revert it on `preview`. If she asks to undo a live change, revert it on `preview` first, show her the preview link, and open a new pull request only when she says to go live.
 7. If a request is ambiguous, ask one question before editing. Do not guess on copy or claims.
 8. Make the smallest change that does the job. Don't reformat, restructure, or "tidy" parts of the site that weren't part of the request.
+
+## Domains and the Shopify launch (MUST NOT be missed)
+
+- Everything must work on both enterprise.eztiamaterials.com and eztiamaterials.com until the Shopify launch. Use relative paths for anything on this site; never hard-code https://eztiamaterials.com or www.
+- Printed QR codes (brochure, Enterprise Order Forms) point to eztiamaterials.com/go/... and will not be reprinted. When eztiamaterials.com moves to Shopify, every /go/ link must first be recreated as a Shopify URL redirect (Online Store > Navigation > URL redirects), plus the old Japanese guide PDF address and /enterprise. The full list with targets is in the "Short links & files" tab of the "Eztia website site map" Google Sheet (column E). Do not let the DNS switch happen until these are in place, and test each one afterwards by scanning the printed QR codes.
+- Whenever a /go/ link is added or changed in vercel.json, update that sheet tab too, and remind Zahra that it will need a matching Shopify redirect at launch.
 
 ## Technical rules
 
